@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logout</title>
+</head>
+<body>
+
+    <h2>User Login</h2>
+
+    <form method="POST" action="{% url 'logout' %}">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Logout
+    </button>
+
+</form>
+
+
+</body>
+</html>

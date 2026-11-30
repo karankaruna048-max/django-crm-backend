@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+</head>
+<body>
+
+    <h1>Employee Form</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Save Employee
+        </button>
+
+    </form>
+    {% if employee.profile_image %}
+
+    <img
+        src="{{ employee.profile_image.url }}"
+        alt="Employee profile"
+        width="150"
+    >
+
+{% else %}
+
+    <p>No profile image uploaded.</p>
+
+{% endif %}
+
+</body>
+</html>

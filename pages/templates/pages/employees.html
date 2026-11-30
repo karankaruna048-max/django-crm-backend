@@ -1,0 +1,52 @@
+{% extends "pages/base.html" %}
+
+{% block title %}
+Employee List
+{% endblock %}
+
+{% block content %}
+
+<h2>Employee Directory</h2>
+
+<table border="1" cellpadding="10">
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for employee in employees %}
+
+        <tr>
+
+            <td>{{ employee.id }}</td>
+
+            <td>{{ employee.name }}</td>
+
+            <td>{{ employee.department }}</td>
+
+            <td>{{ employee.salary }}</td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="4">No employees available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
