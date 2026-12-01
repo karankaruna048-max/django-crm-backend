@@ -49,7 +49,11 @@ INSTALLED_APPS = [
     'leads',
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
-    'django_filters'
+    'django_filters',
+    'drf_spectacular',
+
+
+    'crm',
 ]
 
 MIDDLEWARE = [
@@ -199,6 +203,9 @@ REST_FRAMEWORK = {
 
     "VERSION_PARAM": "version",
 
+    "DEFAULT_SCHEMA_CLASS":
+        "drf_spectacular.openapi.AutoSchema",
+
 }
 
 SIMPLE_JWT = {
@@ -323,5 +330,17 @@ LOGGING = {
         },
 
     },
+
+}
+
+SPECTACULAR_SETTINGS = {
+
+    "TITLE": "CRM Backend API",
+
+    "DESCRIPTION": "Employee and Lead Management API",
+
+    "VERSION": "1.0.0",
+
+    "SERVE_INCLUDE_SCHEMA": False,
 
 }

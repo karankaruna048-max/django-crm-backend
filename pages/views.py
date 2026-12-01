@@ -89,7 +89,7 @@ class EmployeeViewSet(viewsets.ModelViewSet):
         "designation",
     ]
 
-    order_fields = [
+    ordering_fields = [
         "name",
         "salary"
     ]
