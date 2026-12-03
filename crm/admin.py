@@ -72,7 +72,7 @@ class FollowUpAdmin(admin.ModelAdmin):
 
     list_display = (
         'lead',
-        'employee',
+        'assigned_to',
         'followup_type',
         'followup_date'
     )

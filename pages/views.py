@@ -22,6 +22,9 @@ from pages.task import send_welcome_email
 
 import logging
 
+from rest_framework.pagination import PageNumberPagination
+
+
 
 logger = logging.getLogger(__name__)
 
@@ -62,14 +65,18 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     serializer_class = EmployeeSerializer
 
     permission_classes = [IsAuthenticated]
+    
+#this things i assign on settings
 
-    filter_backends = [
-        DjangoFilterBackend,
-        filters.SearchFilter,
-        filters.OrderingFilter,
-        ]
+
+    # filter_backends = [
+    #     DjangoFilterBackend,
+    #     filters.SearchFilter,
+    #     filters.OrderingFilter,
+    #     ]
     filterset_class = EmployeeFilter
 
+    # pagination_class = PageNumberPagination
     pagination_class = EmployeePagination
 
     # filterset_fields = {

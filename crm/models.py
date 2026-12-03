@@ -251,7 +251,7 @@ class FollowUp(models.Model):
         related_name='followups'
     )
 
-    employee = models.ForeignKey(
+    assigned_to = models.ForeignKey(
         'pages.Employee',
         on_delete=models.SET_NULL,
         null=True,

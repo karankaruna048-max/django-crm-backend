@@ -20,11 +20,11 @@ from django.urls import path , include
 
 from django.conf import settings
 from django.conf.urls.static import static
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-    TokenVerifyView
-)
+# from rest_framework_simplejwt.views import (
+#     TokenObtainPairView,
+#     TokenRefreshView,
+#     TokenVerifyView
+# )
 
 
 from drf_spectacular.views import (
@@ -52,25 +52,42 @@ urlpatterns = [
 
     path(
         "api/redoc/",
-        SpectacularRedocView.as_view(
-            url_name="schema"
-        ),
-        name="redoc"
+        SpectacularRedocView.as_view(url_name="schema"),
+        name="redoc",
     ),
 
     path("api/<str:version>/", include("pages.urls")),
-        path(
-        'api/token/',
-        TokenObtainPairView.as_view(),
-        name='token_obtain_pair'
-    ),
 
     path(
-        'api/token/refresh/',
-        TokenRefreshView.as_view(),
-        name='token_refresh'
+        "api/<str:version>/",
+        include("crm.urls")
     ),
-]
+    
+#     path(
+#         'api/token/',
+#         TokenObtainPairView.as_view(),
+#         name='token_obtain_pair'
+#     ),
+
+#     path("api/token/verify/", TokenVerifyView.as_view(),name='token_verify'),
+
+#     path(
+#         'api/token/refresh/',
+#         TokenRefreshView.as_view(),
+#         name='token_refresh'
+#     ),
+ ]
+
+
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
+
+    urlpatterns += [
+
+        path(
+            "__debug__/",
+            include("debug_toolbar.urls")
+        ),
+
+    ]
