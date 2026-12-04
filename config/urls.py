@@ -59,7 +59,7 @@ urlpatterns = [
     path("api/<str:version>/", include("pages.urls")),
 
     path(
-        "api/<str:version>/",
+        "api/<str:version>/crm/",
         include("crm.urls")
     ),
     

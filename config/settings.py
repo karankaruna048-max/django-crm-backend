@@ -9,30 +9,39 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
-import environ
+# import environ
 from pathlib import Path
 from datetime import timedelta
+#for fetch env file 
+from decouple import config, Csv
+
+
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-env = environ.Env()
-environ.Env.read_env(BASE_DIR / ".env")
+# env = environ.Env()
+# environ.Env.read_env(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY  = env("SECRET_KEY")
+# SECRET_KEY  = env("SECRET_KEY")
+SECRET_KEY = config("SECRET_KEY")
+
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = env.bool("DEBUG", default=False)
+# DEBUG = env.bool("DEBUG", default=False)
+DEBUG = config("DEBUG", default=False, cast=bool)
 
-ALLOWED_HOSTS = env.list(
+
+ALLOWED_HOSTS = config(
     "ALLOWED_HOSTS",
-    default=[]
+    default="127.0.0.1,localhost",
+    cast=Csv()
 )
 
 # Application definition
@@ -46,7 +55,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'pages',
-    'leads',
+    # 'leads',
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
     'django_filters',
@@ -97,17 +106,11 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-
-        "NAME": env("DB_NAME"),
-
-        "USER": env("DB_USER"),
-
-        "PASSWORD": env("DB_PASSWORD"),
-
-        "HOST": env("DB_HOST"),
-
-        "PORT": env("DB_PORT"),
-
+        "NAME": config("DB_NAME"),
+        "USER": config("DB_USER"),
+        "PASSWORD": config("DB_PASSWORD"),
+        "HOST": config("DB_HOST"),
+        "PORT": config("DB_PORT", default="3306"),
         "CONN_MAX_AGE": 60,
     }
 }
